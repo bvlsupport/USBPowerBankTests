@@ -10,9 +10,9 @@ To better characterize this behavior, a comparative evaluation of several USB ba
 
 | Manufacturer | Model | Capacity | Picture|
 |:---|:---|:---|:---:|
-|Skullcandy | Fat Stash| 10000mAh| <img src="Skullcandy_Fatstash.png" width="100"> |
-|Belkin | F7U021 | 15000mAh| <img src="Belkin_F7U021.png" width="100"> |
-|Voltaic Systems | V50| 13400mAh| <img src="VoltaicSystems_V50.png" width="100"> |
+|Skullcandy | Fat Stash| 10000mAh| <img src="static/Skullcandy_Fatstash.png" width="100"> |
+|Belkin | F7U021 | 15000mAh| <img src="static/Belkin_F7U021.png" width="100"> |
+|Voltaic Systems | V50| 13400mAh| <img src="static/VoltaicSystems_V50.png" width="100"> |
 
 <div style="page-break-after: always;"></div>
 
@@ -24,7 +24,7 @@ An additional objective was to compare the performance of the Voltaic Systems V5
 ## Test Configuration
 
 ### Test Device
-<img src="TestDevice.png" width="300">
+<img src="static/TestDevice.png" width="300">
 <p><em>Figure 1: Low-power USB-powered test device.</em></p>
 
 
