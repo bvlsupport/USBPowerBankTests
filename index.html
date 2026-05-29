@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>USB Battery Pack Low-Power Load Retention Test</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --paper: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --line: #d1d5db;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Source Sans 3", "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top right, #dbeafe 0, transparent 45%),
+        radial-gradient(circle at top left, #fce7f3 0, transparent 35%),
+        var(--bg);
+      line-height: 1.6;
+    }
+    main {
+      max-width: 980px;
+      margin: 2rem auto;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      padding: 2rem;
+    }
+    h1, h2, h3 {
+      line-height: 1.25;
+      margin-top: 1.25em;
+    }
+    h1 {
+      margin-top: 0;
+      font-size: clamp(1.6rem, 2vw + 1rem, 2.4rem);
+      border-bottom: 2px solid var(--line);
+      padding-bottom: 0.4rem;
+    }
+    p { margin: 0.7rem 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0 1.2rem;
+      background: #fff;
+    }
+    th, td {
+      border: 1px solid var(--line);
+      padding: 0.55rem 0.65rem;
+      vertical-align: top;
+    }
+    th {
+      background: #f8fafc;
+      text-align: left;
+    }
+    img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+    }
+    hr { border: 0; border-top: 1px solid var(--line); }
+    @media (max-width: 640px) {
+      main {
+        margin: 0.8rem;
+        padding: 1rem;
+      }
+      table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1><div align="center"> USB Battery Pack Low-Power Load Retention Test </div></h1>
+<p><strong>Author:</strong> Biraj Shrestha 
+<strong>Date:</strong> 2026-05-28  </p>
+<p>During EEG recording sessions using the LiveAmp (+ STE) system, intermittent power loss and device disconnects were observed when powered from certain USB battery packs.</p>
+<p>Initial investigation suggested that some consumer USB power banks automatically disable their output under low-current load conditions in order to conserve battery life. Since the LiveAmp + STE system may enter low-power or idle operating states between recordings, this behavior can result in unintended shutdown of external battery packs.</p>
+<p>To better characterize this behavior, a comparative evaluation of several USB battery packs, as listed below, was performed using a representative low-power USB load device designed to simulate the operational characteristics of the LiveAmp + STE system.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Manufacturer</th>
+<th style="text-align: left;">Model</th>
+<th style="text-align: left;">Capacity</th>
+<th style="text-align: center;">Picture</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Skullcandy</td>
+<td style="text-align: left;">Fat Stash</td>
+<td style="text-align: left;">10000mAh</td>
+<td style="text-align: center;"><img src="static/Skullcandy_Fatstash.png" width="100"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Belkin</td>
+<td style="text-align: left;">F7U021</td>
+<td style="text-align: left;">15000mAh</td>
+<td style="text-align: center;"><img src="static/Belkin_F7U021.png" width="100"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Voltaic Systems</td>
+<td style="text-align: left;">V50</td>
+<td style="text-align: left;">13400mAh</td>
+<td style="text-align: center;"><img src="static/VoltaicSystems_V50.png" width="100"></td>
+</tr>
+</tbody>
+</table>
+<div style="page-break-after: always;"></div>
+
+<h2>Objective</h2>
+<p>The purpose of this test was to evaluate the behavior of several USB battery packs when powering a low-current USB device over an extended period. Specifically, the test focused on identifying the automatic shutdown behavior commonly implemented in portable USB power banks when the load current falls below a minimum threshold.</p>
+<p>An additional objective was to compare the performance of the Voltaic Systems V50 battery pack, which includes an “Always On” feature, against conventional consumer USB power banks.</p>
+<h2>Test Configuration</h2>
+<h3>Test Device</h3>
+<p><img src="static/TestDevice.png" width="300"></p>
+<p><em>Figure 1: Low-power USB-powered test device.</em></p>
+
+<p>Current draw sufficiently low to potentially trigger automatic shutdown mechanisms in some battery packs.
+- 0.025A - 0.08A when Active
+- &lt;0.001A when Idle</p>
+<p>This test configuration simulates the expected operating conditions of the LiveAmp + STE.</p>
+<div style="page-break-after: always;"></div>
+
+<h3>Test Method</h3>
+<p>Each battery pack was connected to the Test Device and monitored over time to determine whether output power remained active. Observations were recorded at predefined time intervals.</p>
+<p>A test was considered:
+- <span style="color:green">PASSED</span>, if the Test Device remained powered and operational.
+- <span style="color:red">FAILED</span>, if the battery pack automatically shut off power output.</p>
+<h2>Test Results</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Battery Pack</th>
+<th style="text-align: center;">Result</th>
+<th style="text-align: right;">Maximum Verified Runtime</th>
+<th style="text-align: left;">Shutdown Behavior</th>
+<th style="text-align: left;">Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Belkin</td>
+<td style="text-align: center;"><span style="color:red">FAILED</span></td>
+<td style="text-align: right;">4 min</td>
+<td style="text-align: left;">Auto shutdown before 16 min</td>
+<td style="text-align: left;">Intermittent low-load support</td>
+</tr>
+<tr>
+<td style="text-align: left;">Skullcandy</td>
+<td style="text-align: center;"><span style="color:red">FAILED</span></td>
+<td style="text-align: right;">23 sec</td>
+<td style="text-align: left;">Immediate low-load shutdown</td>
+<td style="text-align: left;">Unsuitable for low-power devices</td>
+</tr>
+<tr>
+<td style="text-align: left;">Voltaic V50</td>
+<td style="text-align: center;"><span style="color:green">PASSED</span></td>
+<td style="text-align: right;">&gt;52 min</td>
+<td style="text-align: left;">No shutdown observed</td>
+<td style="text-align: left;">"Always On" feature successful</td>
+</tr>
+</tbody>
+</table>
+<h2>Observations</h2>
+<ul>
+<li>
+<h3>Belkin USB Power Bank</h3>
+<p>The Belkin unit successfully maintained output power for short-duration operation but automatically shut down during longer-duration testing. This behavior suggests the device implements low-load detection with a timeout period between approximately 4 and 16 minutes.</p>
+</li>
+<li>
+<h3>Skullcandy USB Power Bank</h3>
+<p>The Skullcandy battery pack shut down after approximately 23 seconds under low-load conditions. This indicates an aggressive power-saving implementation and poor suitability for ultra-low-current applications.</p>
+</li>
+<li>
+<h3>Voltaic Systems V50</h3>
+<p>The Voltaic Systems V50 demonstrated continuous operation throughout all test intervals without interruption. The integrated “Always On” functionality appears effective in preventing automatic shutdown under low-current load conditions.</p>
+</li>
+</ul>
+<div style="page-break-after: always;"></div>
+
+<h2>Conclusion</h2>
+<p>The test results demonstrate significant differences in low-power load handling among commercially available USB battery packs.</p>
+<p>Some general consumer targeted battery packs, such as the Belkin and Skullcandy units, employ automatic shutdown logic intended to conserve battery life and are primarily optimized for charging consumer electronics such as phones and tablets. For sustained operation of low powered devices, these battery packs are unsuitable for long duration applications.</p>
+<p>In contrast, the Voltaic Systems V50 maintained uninterrupted power delivery for the duration of testing and appears well suited for our use case, and other low-current USB-powered applications requiring extended uptime.</p>
+<p>Further testing is recommended to determine exact numbers using more sensitive USB power meters and other testing tools.</p>
+<h2>Summary</h2>
+<p>Only the Voltaic systems V50 successfully maintained uninterrupted operation over the course of 1 hour under ultra low current load conditions.</p>
+  </main>
+</body>
+</html>
